@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.hidrasoft.atenea.atenea_eat_mobile"
+    namespace = "com.hidrasoft.atenea.ateneaEatMobile"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -20,8 +20,8 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.hidrasoft.atenea.atenea_eat_mobile"
+        // Mismo identificador que el bundle ID de iOS.
+        applicationId = "com.hidrasoft.atenea.ateneaEatMobile"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

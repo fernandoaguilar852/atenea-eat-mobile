@@ -10,10 +10,11 @@
     <uses-permission android:name="android.permission.BLUETOOTH"/>
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
 
-    <!-- Permisos para acceder a la galería y cámara -->
+    <!-- Cámara para fotos de productos. La galería usa el selector del sistema
+         (image_picker), por eso no se piden permisos de almacenamiento. -->
     <uses-permission android:name="android.permission.CAMERA"/>
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <!-- La cámara es opcional: así Google Play no excluye dispositivos sin ella -->
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
 
     <application
         android:label="ATENEA EAT"
@@ -56,6 +57,10 @@
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- Reconocimiento de voz (speech_to_text) en Android 11+ -->
+        <intent>
+            <action android:name="android.speech.RecognitionService"/>
         </intent>
     </queries>
 </manifest>
