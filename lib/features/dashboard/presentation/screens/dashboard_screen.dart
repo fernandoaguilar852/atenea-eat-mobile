@@ -91,8 +91,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                         _buildStatsGrid(dashboardState.estadisticas),
                         SizedBox(height: 24.h),
 
-                        // Actividad reciente
-                        _buildRecentActivity(),
+                        // Accesos rápidos
+                        _buildQuickActions(),
                       ],
                     ),
                   ),
@@ -289,12 +289,12 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     );
   }
 
-  Widget _buildRecentActivity() {
+  Widget _buildQuickActions() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Actividad Reciente',
+          'Accesos Rápidos',
           style: TextStyle(
             fontSize: 18.sp,
             fontWeight: FontWeight.bold,
@@ -302,39 +302,38 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           ),
         ),
         SizedBox(height: 12.h),
-        Container(
-          decoration: BoxDecoration(
-            color: const Color(0xFF1a1a1a),
-            borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(
-              color: const Color(0xFF363636),
-              width: 1,
-            ),
-          ),
-          child: Column(
-            children: [
-              _ActivityItem(
-                icon: Icons.table_restaurant,
-                title: 'Mesa 5 ocupada',
-                subtitle: 'Hace 5 minutos',
-                color: const Color(0xFF0d6efd),
-              ),
-              const Divider(height: 1),
-              _ActivityItem(
-                icon: Icons.receipt_long,
-                title: 'Factura #1234 emitida',
-                subtitle: 'Hace 12 minutos',
+        Row(
+          children: [
+            Expanded(
+              child: _QuickAction(
+                title: 'Productos',
+                icon: Icons.inventory_2_outlined,
                 color: const Color(0xFF198754),
+                // Cambiar al index 8 (ProductosScreen) en el MainScreen
+                onTap: () => ref.read(mainScreenIndexProvider.notifier).state = 8,
               ),
-              const Divider(height: 1),
-              _ActivityItem(
-                icon: Icons.restaurant,
-                title: 'Comanda #45 completada',
-                subtitle: 'Hace 18 minutos',
+            ),
+            SizedBox(width: 12.w),
+            Expanded(
+              child: _QuickAction(
+                title: 'Insumos',
+                icon: Icons.kitchen_outlined,
                 color: const Color(0xFFffc107),
+                // Cambiar al index 7 (InsumosScreen) en el MainScreen
+                onTap: () => ref.read(mainScreenIndexProvider.notifier).state = 7,
               ),
-            ],
-          ),
+            ),
+            SizedBox(width: 12.w),
+            Expanded(
+              child: _QuickAction(
+                title: 'Reportes',
+                icon: Icons.bar_chart,
+                color: const Color(0xFF0d6efd),
+                // Cambiar al index 3 (ReportesScreen) en el MainScreen
+                onTap: () => ref.read(mainScreenIndexProvider.notifier).state = 3,
+              ),
+            ),
+          ],
         ),
       ],
     );
@@ -432,47 +431,67 @@ class _StatCard extends StatelessWidget {
   }
 }
 
-class _ActivityItem extends StatelessWidget {
-  final IconData icon;
+class _QuickAction extends StatelessWidget {
   final String title;
-  final String subtitle;
+  final IconData icon;
   final Color color;
+  final VoidCallback onTap;
 
-  const _ActivityItem({
-    required this.icon,
+  const _QuickAction({
     required this.title,
-    required this.subtitle,
+    required this.icon,
     required this.color,
+    required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      leading: Container(
-        padding: EdgeInsets.all(8.w),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.15),
-          borderRadius: BorderRadius.circular(10.r),
-        ),
-        child: Icon(
-          icon,
-          size: 20.sp,
-          color: color,
-        ),
-      ),
-      title: Text(
-        title,
-        style: TextStyle(
-          fontSize: 14.sp,
-          fontWeight: FontWeight.w500,
-          color: Colors.white,
-        ),
-      ),
-      subtitle: Text(
-        subtitle,
-        style: TextStyle(
-          fontSize: 12.sp,
-          color: const Color(0xFF808080),
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16.r),
+        splashColor: color.withValues(alpha: 0.2),
+        highlightColor: color.withValues(alpha: 0.1),
+        child: Container(
+          padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 8.w),
+          decoration: BoxDecoration(
+            color: const Color(0xFF1a1a1a),
+            borderRadius: BorderRadius.circular(16.r),
+            border: Border.all(
+              color: const Color(0xFF363636),
+              width: 1,
+            ),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: EdgeInsets.all(12.w),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.15),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  icon,
+                  size: 26.sp,
+                  color: color,
+                ),
+              ),
+              SizedBox(height: 8.h),
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.white,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
