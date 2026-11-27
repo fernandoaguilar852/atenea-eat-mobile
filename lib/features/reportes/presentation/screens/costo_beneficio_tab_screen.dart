@@ -426,7 +426,8 @@ class CostoBeneficioTabState extends ConsumerState<CostoBeneficioTab> {
           )
         else
           DropdownButtonFormField<TipoProducto>(
-            value: selectedTipo,
+            key: ValueKey(selectedTipo),
+            initialValue: selectedTipo,
             decoration: InputDecoration(
               hintText: 'Seleccionar tipo...',
               hintStyle: TextStyle(

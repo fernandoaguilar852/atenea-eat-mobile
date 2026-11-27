@@ -271,7 +271,8 @@ class ArqueoTabState extends ConsumerState<ArqueoTab> {
           )
         else
           DropdownButtonFormField<Caja>(
-            value: selectedCaja,
+            key: ValueKey(selectedCaja),
+            initialValue: selectedCaja,
             decoration: InputDecoration(
               hintText: 'Seleccionar caja...',
               hintStyle: TextStyle(

@@ -175,7 +175,7 @@ class _CrearInsumoModalState extends ConsumerState<CrearInsumoModal> {
                 ),
                 SizedBox(height: 8.h),
                 DropdownButtonFormField<String>(
-                  value: _unidadBaseSeleccionada,
+                  initialValue: _unidadBaseSeleccionada,
                   dropdownColor: const Color(0xFF2d2d2d),
                   style: TextStyle(color: Colors.white, fontSize: 14.sp),
                   decoration: InputDecoration(
@@ -452,7 +452,7 @@ class _CrearInsumoModalState extends ConsumerState<CrearInsumoModal> {
                       ),
                       Switch(
                         value: _activo,
-                        activeColor: const Color(0xFF198754),
+                        activeThumbColor: const Color(0xFF198754),
                         onChanged: (value) {
                           setState(() => _activo = value);
                         },

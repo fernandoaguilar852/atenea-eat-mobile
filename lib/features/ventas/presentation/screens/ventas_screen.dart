@@ -348,7 +348,8 @@ class _VentasScreenState extends ConsumerState<VentasScreen> {
                                 SizedBox(height: 12.h),
                                 // Dropdown de estado
                                 DropdownButtonFormField<String>(
-                                  value: _selectedEstado,
+                                  key: ValueKey(_selectedEstado),
+                                  initialValue: _selectedEstado,
                                   dropdownColor: const Color(0xFF1a1a1a),
                                   style: TextStyle(
                                     color: Colors.white,
@@ -907,7 +908,8 @@ class _VentasScreenState extends ConsumerState<VentasScreen> {
           )
         else
           DropdownButtonFormField<Caja>(
-            value: selectedCaja,
+            key: ValueKey(selectedCaja),
+            initialValue: selectedCaja,
             decoration: InputDecoration(
               hintText: 'Seleccionar caja...',
               hintStyle: TextStyle(

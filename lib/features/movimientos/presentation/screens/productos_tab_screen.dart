@@ -158,7 +158,8 @@ class _ProductosTabState extends ConsumerState<ProductosTab> {
 
               // Selector de categoría
               DropdownButtonFormField<Categoria>(
-                value: _selectedCategoria,
+                key: ValueKey(_selectedCategoria),
+                initialValue: _selectedCategoria,
                 onChanged: _onCategoriaChanged,
                 dropdownColor: const Color(0xFF2a2a2a),
                 style: TextStyle(color: Colors.white, fontSize: 14.sp),

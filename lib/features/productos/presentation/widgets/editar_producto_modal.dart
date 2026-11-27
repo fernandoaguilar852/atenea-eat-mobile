@@ -556,7 +556,7 @@ class _EditarProductoModalState extends ConsumerState<EditarProductoModal> {
                 ),
                 SizedBox(height: 8.h),
                 DropdownButtonFormField<int>(
-                  value: _tipoProductoIdSeleccionado,
+                  initialValue: _tipoProductoIdSeleccionado,
                   dropdownColor: const Color(0xFF2d2d2d),
                   style: TextStyle(color: Colors.white, fontSize: 14.sp),
                   decoration: _inputDecoration('Seleccione categoría'),
@@ -644,7 +644,7 @@ class _EditarProductoModalState extends ConsumerState<EditarProductoModal> {
                 ),
                 SizedBox(height: 8.h),
                 DropdownButtonFormField<String>(
-                  value: _unidadMedidaSeleccionada,
+                  initialValue: _unidadMedidaSeleccionada,
                   dropdownColor: const Color(0xFF2d2d2d),
                   style: TextStyle(color: Colors.white, fontSize: 14.sp),
                   decoration: _inputDecoration('Seleccione unidad'),
@@ -725,7 +725,8 @@ class _EditarProductoModalState extends ConsumerState<EditarProductoModal> {
                 ),
                 SizedBox(height: 8.h),
                 DropdownButtonFormField<int>(
-                  value: _ivaIdSeleccionado,
+                  key: ValueKey(_ivaIdSeleccionado),
+                  initialValue: _ivaIdSeleccionado,
                   dropdownColor: const Color(0xFF2d2d2d),
                   style: TextStyle(color: Colors.white, fontSize: 14.sp),
                   decoration: _inputDecoration('Seleccione IVA'),
@@ -770,7 +771,7 @@ class _EditarProductoModalState extends ConsumerState<EditarProductoModal> {
                       ),
                       Switch(
                         value: _manejaStock,
-                        activeColor: const Color(0xFF198754),
+                        activeThumbColor: const Color(0xFF198754),
                         onChanged: (value) {
                           setState(() {
                             _manejaStock = value;
@@ -810,7 +811,7 @@ class _EditarProductoModalState extends ConsumerState<EditarProductoModal> {
                       ),
                       Switch(
                         value: _usaReceta,
-                        activeColor: const Color(0xFF198754),
+                        activeThumbColor: const Color(0xFF198754),
                         onChanged: (value) {
                           setState(() {
                             _usaReceta = value;
@@ -850,7 +851,7 @@ class _EditarProductoModalState extends ConsumerState<EditarProductoModal> {
                       ),
                       Switch(
                         value: _activo,
-                        activeColor: const Color(0xFF198754),
+                        activeThumbColor: const Color(0xFF198754),
                         onChanged: (value) {
                           setState(() => _activo = value);
                         },

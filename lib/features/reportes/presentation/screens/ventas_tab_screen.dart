@@ -693,7 +693,8 @@ class VentasTabState extends ConsumerState<VentasTab> {
           )
         else
           DropdownButtonFormField<TipoProducto>(
-            value: selectedTipo,
+            key: ValueKey(selectedTipo),
+            initialValue: selectedTipo,
             decoration: InputDecoration(
               hintText: 'Seleccionar categoría...',
               hintStyle: TextStyle(
@@ -794,7 +795,8 @@ class VentasTabState extends ConsumerState<VentasTab> {
           )
         else
           DropdownButtonFormField<Caja>(
-            value: selectedCaja,
+            key: ValueKey(selectedCaja),
+            initialValue: selectedCaja,
             decoration: InputDecoration(
               hintText: 'Seleccionar caja...',
               hintStyle: TextStyle(
@@ -914,7 +916,8 @@ class VentasTabState extends ConsumerState<VentasTab> {
           )
         else
           DropdownButtonFormField<Operador>(
-            value: selectedOperador,
+            key: ValueKey(selectedOperador),
+            initialValue: selectedOperador,
             decoration: InputDecoration(
               hintText: 'Seleccionar operador...',
               hintStyle: TextStyle(

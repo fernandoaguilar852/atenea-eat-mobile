@@ -446,7 +446,7 @@ class _CrearResolucionModalState extends ConsumerState<CrearResolucionModal> {
                             _activo = value;
                           });
                         },
-                        activeColor: const Color(0xFF198754),
+                        activeThumbColor: const Color(0xFF198754),
                       ),
                     ],
                   ),

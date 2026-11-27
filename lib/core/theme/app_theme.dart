@@ -43,7 +43,7 @@ class AppTheme {
     ),
 
     // Card Theme - Gris oscuro con bordes sutiles
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: darkSurface,
       elevation: 0,
       shape: RoundedRectangleBorder(
