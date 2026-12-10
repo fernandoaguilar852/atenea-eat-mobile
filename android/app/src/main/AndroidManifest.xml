@@ -7,8 +7,6 @@
 
     <!-- Permisos para reconocimiento de voz -->
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
-    <uses-permission android:name="android.permission.BLUETOOTH"/>
-    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
 
     <!-- Cámara para fotos de productos. La galería usa el selector del sistema
          (image_picker), por eso no se piden permisos de almacenamiento. -->

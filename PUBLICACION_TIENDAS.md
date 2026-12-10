@@ -49,7 +49,8 @@ keytool -printcert -jarfile build/app/outputs/bundle/release/app-release.aab
 ```
 
 ### Permisos Android declarados
-`INTERNET`, `USE_BIOMETRIC`, `USE_FINGERPRINT`, `RECORD_AUDIO` (dictado en el chat), `BLUETOOTH`, `BLUETOOTH_CONNECT` y `CAMERA`, más `queries` para `PROCESS_TEXT` y `RecognitionService`.
+`INTERNET`, `USE_BIOMETRIC`, `USE_FINGERPRINT`, `RECORD_AUDIO` (dictado en el chat) y `CAMERA`, más `queries` para `PROCESS_TEXT` y `RecognitionService`.
+Los permisos `BLUETOOTH` y `BLUETOOTH_CONNECT` se quitaron el 2026-12-10 porque ningún código de la app los usa. Si se agrega impresión por Bluetooth, se vuelven a declarar.
 La cámara se declara como **no obligatoria** (`uses-feature ... required="false"`) para que Google Play no excluya dispositivos sin cámara. La galería usa el selector del sistema, por lo que no se piden permisos de almacenamiento.
 
 ## 3. iOS (App Store)
@@ -104,7 +105,7 @@ QUÉ PUEDES HACER
 IMPORTANTE
 Esta aplicación está pensada para restaurantes que ya cuentan con una cuenta ATENEA. Tu administrador te entrega las credenciales de acceso.
 
-Soporte: [correo o URL de soporte]
+Soporte: comercial@hidrasoft.com.co · https://www.hidrasoft.com.co/
 ```
 
 **Palabras clave (máx. 100):**
